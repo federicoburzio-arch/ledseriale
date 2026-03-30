@@ -1,0 +1,17 @@
+12:24:38 **** Incremental Build of configuration Debug for project I2C_TwoBoards_AdvComIT ****
+make -j22 all 
+arm-none-eabi-gcc "C:/Users/Esame/STM32Cube/Example/I2C_TwoBoards_AdvComIT/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32C031xx -c -I../../Inc -I../../Drivers/STM32C0xx_HAL_Driver/Inc -I../../Drivers/STM32C0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32C0xx/Include -I../../Drivers/CMSIS/Include -I../../Drivers/BSP/STM32C0xx_Nucleo -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/main.d" -MT"Application/User/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/main.o"
+arm-none-eabi-gcc -o "I2C_TwoBoards_AdvComIT.elf" @"objects.list"   -mcpu=cortex-m0plus -T"C:\Users\Esame\STM32Cube\Example\I2C_TwoBoards_AdvComIT\STM32CubeIDE\STM32C031C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="I2C_TwoBoards_AdvComIT.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: I2C_TwoBoards_AdvComIT.elf
+ 
+arm-none-eabi-size  I2C_TwoBoards_AdvComIT.elf 
+arm-none-eabi-objdump -h -S I2C_TwoBoards_AdvComIT.elf  > "I2C_TwoBoards_AdvComIT.list"
+   text	   data	    bss	    dec	    hex	filename
+  14868	    176	   1824	  16868	   41e4	I2C_TwoBoards_AdvComIT.elf
+Finished building: default.size.stdout
+ 
+Finished building: I2C_TwoBoards_AdvComIT.list
+ 
+
+12:24:39 Build Finished. 0 errors, 0 warnings. (took 894ms)
+

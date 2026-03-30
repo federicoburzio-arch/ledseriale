@@ -1,0 +1,42 @@
+16:49:30 **** Incremental Build of configuration Debug for project DISPLAY LCD ****
+make -j22 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_FULL_LL_DRIVER -DUSE_HAL_DRIVER -DSTM32C031xx -c -I../Core/Inc -I../Drivers/STM32C0xx_HAL_Driver/Inc -I../Drivers/STM32C0xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32C0xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:300:47: error: 'Debug_Pin' undeclared (first use in this function)
+  300 |           HAL_GPIO_TogglePin(DISPRS_GPIO_Port,Debug_Pin);   //alzo pin debug
+      |                                               ^~~~~~~~~
+../Core/Src/main.c:300:47: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c:302:19: warning: implicit declaration of function 'HAL_ADC_Start'; did you mean 'HAL_DMA_Start'? [-Wimplicit-function-declaration]
+  302 |                   HAL_ADC_Start(&hadc1);    //start adc conversion on channel 4
+      |                   ^~~~~~~~~~~~~
+      |                   HAL_DMA_Start
+../Core/Src/main.c:302:34: error: 'hadc1' undeclared (first use in this function)
+  302 |                   HAL_ADC_Start(&hadc1);    //start adc conversion on channel 4
+      |                                  ^~~~~
+../Core/Src/main.c:303:17: warning: implicit declaration of function 'HAL_ADC_PollForConversion' [-Wimplicit-function-declaration]
+  303 |                 HAL_ADC_PollForConversion(&hadc1,10);  //wait for conversion
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:304:19: error: 'adcReadValue' undeclared (first use in this function)
+  304 |                   adcReadValue = HAL_ADC_GetValue(&hadc1);  //read Value from adc
+      |                   ^~~~~~~~~~~~
+../Core/Src/main.c:304:34: warning: implicit declaration of function 'HAL_ADC_GetValue' [-Wimplicit-function-declaration]
+  304 |                   adcReadValue = HAL_ADC_GetValue(&hadc1);  //read Value from adc
+      |                                  ^~~~~~~~~~~~~~~~
+../Core/Src/main.c:305:38: error: 'DEBUG_GPIO_Port' undeclared (first use in this function); did you mean 'DISPRS_GPIO_Port'?
+  305 |                   HAL_GPIO_TogglePin(DEBUG_GPIO_Port, DEBUG_Pin);   //abbasso pin debug
+      |                                      ^~~~~~~~~~~~~~~
+      |                                      DISPRS_GPIO_Port
+../Core/Src/main.c:305:55: error: 'DEBUG_Pin' undeclared (first use in this function)
+  305 |                   HAL_GPIO_TogglePin(DEBUG_GPIO_Port, DEBUG_Pin);   //abbasso pin debug
+      |                                                       ^~~~~~~~~
+../Core/Src/main.c:307:19: warning: implicit declaration of function 'HAL_ADC_Stop' [-Wimplicit-function-declaration]
+  307 |                   HAL_ADC_Stop(&hadc1);   //funzione per stoppare
+      |                   ^~~~~~~~~~~~
+../Core/Src/main.c:311:38: error: 'USER_LED_GPIO_Port' undeclared (first use in this function)
+  311 |                   HAL_GPIO_TogglePin(USER_LED_GPIO_Port, USER_LED_Pin);   //lampeggio led
+      |                                      ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:311:58: error: 'USER_LED_Pin' undeclared (first use in this function)
+  311 |                   HAL_GPIO_TogglePin(USER_LED_GPIO_Port, USER_LED_Pin);   //lampeggio led
+      |                                                          ^~~~~~~~~~~~
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j22 all" terminated with exit code 2. Build might be incomplete.

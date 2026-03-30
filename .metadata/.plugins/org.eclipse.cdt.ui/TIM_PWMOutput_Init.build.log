@@ -1,0 +1,17 @@
+10:53:24 **** Incremental Build of configuration Debug for project TIM_PWMOutput_Init ****
+make -j22 all 
+arm-none-eabi-gcc "C:/Users/Esame/STM32Cube/Example/TIM_PWMOutput_Init/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_FULL_LL_DRIVER -DHSE_VALUE=8000000 -DHSE_STARTUP_TIMEOUT=100 -DLSE_STARTUP_TIMEOUT=5000 -DLSE_VALUE=32768 -DEXTERNAL_CLOCK_VALUE=12288000 -DHSI_VALUE=48000000 -DLSI_VALUE=32000 -DVDD_VALUE=3300 -DPREFETCH_ENABLE=0 -DINSTRUCTION_CACHE_ENABLE=1 -DDATA_CACHE_ENABLE=1 -DSTM32C031xx -c -I../../Inc -I../../Drivers/STM32C0xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32C0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/main.d" -MT"Application/User/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/main.o"
+arm-none-eabi-gcc -o "TIM_PWMOutput_Init.elf" @"objects.list"   -mcpu=cortex-m0plus -T"C:\Users\Esame\STM32Cube\Example\TIM_PWMOutput_Init\STM32CubeIDE\STM32C031C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="TIM_PWMOutput_Init.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: TIM_PWMOutput_Init.elf
+ 
+arm-none-eabi-size  TIM_PWMOutput_Init.elf 
+arm-none-eabi-objdump -h -S TIM_PWMOutput_Init.elf  > "TIM_PWMOutput_Init.list"
+   text	   data	    bss	    dec	    hex	filename
+   7332	     52	   1580	   8964	   2304	TIM_PWMOutput_Init.elf
+Finished building: default.size.stdout
+ 
+Finished building: TIM_PWMOutput_Init.list
+ 
+
+10:53:25 Build Finished. 0 errors, 0 warnings. (took 947ms)
+

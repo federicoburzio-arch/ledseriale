@@ -1,0 +1,10 @@
+14:42:06 **** Incremental Build of configuration Debug for project UART_HyperTerminal_TxPolling_RxIT ****
+make -j22 all 
+arm-none-eabi-size  UART_HyperTerminal_TxPolling_RxIT.elf 
+   text	   data	    bss	    dec	    hex	filename
+  10628	    160	   1760	  12548	   3104	UART_HyperTerminal_TxPolling_RxIT.elf
+Finished building: default.size.stdout
+ 
+
+14:42:06 Build Finished. 0 errors, 0 warnings. (took 188ms)
+

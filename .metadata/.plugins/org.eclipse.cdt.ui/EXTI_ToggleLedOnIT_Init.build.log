@@ -1,0 +1,57 @@
+16:36:02 **** Incremental Build of configuration Release for project EXTI_ToggleLedOnIT_Init ****
+make -j22 all 
+arm-none-eabi-gcc "C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -DUSE_FULL_LL_DRIVER -DHSE_VALUE=8000000 -DHSE_STARTUP_TIMEOUT=100 -DLSE_STARTUP_TIMEOUT=5000 -DLSE_VALUE=32768 -DEXTERNAL_CLOCK_VALUE=12288000 -DHSI_VALUE=48000000 -DLSI_VALUE=32000 -DVDD_VALUE=3300 -DPREFETCH_ENABLE=0 -DINSTRUCTION_CACHE_ENABLE=1 -DDATA_CACHE_ENABLE=1 -DSTM32C031xx -c -I../../Inc -I../../Drivers/STM32C0xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32C0xx/Include -I../../Drivers/CMSIS/Include -Os -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/main.d" -MT"Application/User/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/main.o"
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c: In function 'main':
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:100:11: warning: implicit declaration of function 'HAL_GPIO_TogglePin'; did you mean 'LL_GPIO_TogglePin'? [-Wimplicit-function-declaration]
+  100 |           HAL_GPIO_TogglePin(Debug_GPIO_Port,Debug_Pin);   //alzo pin debug
+      |           ^~~~~~~~~~~~~~~~~~
+      |           LL_GPIO_TogglePin
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:100:30: error: 'Debug_GPIO_Port' undeclared (first use in this function); did you mean 'LED4_GPIO_Port'?
+  100 |           HAL_GPIO_TogglePin(Debug_GPIO_Port,Debug_Pin);   //alzo pin debug
+      |                              ^~~~~~~~~~~~~~~
+      |                              LED4_GPIO_Port
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:100:30: note: each undeclared identifier is reported only once for each function it appears in
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:100:46: error: 'Debug_Pin' undeclared (first use in this function)
+  100 |           HAL_GPIO_TogglePin(Debug_GPIO_Port,Debug_Pin);   //alzo pin debug
+      |                                              ^~~~~~~~~
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:102:19: warning: implicit declaration of function 'HAL_ADC_Start' [-Wimplicit-function-declaration]
+  102 |                   HAL_ADC_Start(&hadc1);    //start adc conversion on channel 4
+      |                   ^~~~~~~~~~~~~
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:102:34: error: 'hadc1' undeclared (first use in this function)
+  102 |                   HAL_ADC_Start(&hadc1);    //start adc conversion on channel 4
+      |                                  ^~~~~
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:103:19: warning: implicit declaration of function 'HAL_ADC_PollForConversion' [-Wimplicit-function-declaration]
+  103 |                   HAL_ADC_PollForConversion(&hadc1,10);  //wait for conversion
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:104:19: error: 'adcReadValue' undeclared (first use in this function)
+  104 |                   adcReadValue = HAL_ADC_GetValue(&hadc1);  //read Value from adc
+      |                   ^~~~~~~~~~~~
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:104:34: warning: implicit declaration of function 'HAL_ADC_GetValue' [-Wimplicit-function-declaration]
+  104 |                   adcReadValue = HAL_ADC_GetValue(&hadc1);  //read Value from adc
+      |                                  ^~~~~~~~~~~~~~~~
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:105:38: error: 'DEBUG_GPIO_Port' undeclared (first use in this function); did you mean 'LED4_GPIO_Port'?
+  105 |                   HAL_GPIO_TogglePin(DEBUG_GPIO_Port, DEBUG_Pin);   //abbasso pin debug
+      |                                      ^~~~~~~~~~~~~~~
+      |                                      LED4_GPIO_Port
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:105:55: error: 'DEBUG_Pin' undeclared (first use in this function)
+  105 |                   HAL_GPIO_TogglePin(DEBUG_GPIO_Port, DEBUG_Pin);   //abbasso pin debug
+      |                                                       ^~~~~~~~~
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:107:19: warning: implicit declaration of function 'HAL_ADC_Stop' [-Wimplicit-function-declaration]
+  107 |                   HAL_ADC_Stop(&hadc1);   //funzione per stoppare
+      |                   ^~~~~~~~~~~~
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:110:19: warning: implicit declaration of function 'HAL_Delay'; did you mean 'LL_mDelay'? [-Wimplicit-function-declaration]
+  110 |                   HAL_Delay(adcReadValue);
+      |                   ^~~~~~~~~
+      |                   LL_mDelay
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:111:38: error: 'USER_LED_GPIO_Port' undeclared (first use in this function); did you mean 'LED4_GPIO_Port'?
+  111 |                   HAL_GPIO_TogglePin(USER_LED_GPIO_Port, USER_LED_Pin);   //lampeggio led
+      |                                      ^~~~~~~~~~~~~~~~~~
+      |                                      LED4_GPIO_Port
+C:/Users/Esame/STM32Cube/Example/EXTI_ToggleLedOnIT_Init/Src/main.c:111:58: error: 'USER_LED_Pin' undeclared (first use in this function)
+  111 |                   HAL_GPIO_TogglePin(USER_LED_GPIO_Port, USER_LED_Pin);   //lampeggio led
+      |                                                          ^~~~~~~~~~~~
+make: *** [Application/User/subdir.mk:28: Application/User/main.o] Error 1
+"make -j22 all" terminated with exit code 2. Build might be incomplete.
+
+16:36:02 Build Failed. 9 errors, 6 warnings. (took 232ms)
+
